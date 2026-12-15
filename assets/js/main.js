@@ -7,9 +7,42 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. Mobile Sidebar Toggle
   const sidebarToggle = document.getElementById('sidebarToggle');
   const sidebar = document.querySelector('.sidebar');
-  if (sidebarToggle && sidebar) {
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+  if (sidebarToggle && sidebar && sidebarOverlay) {
+    const closeSidebar = () => {
+      sidebar.classList.remove('show');
+      sidebarOverlay.classList.remove('show');
+      sidebarToggle.setAttribute('aria-expanded', 'false');
+      sidebarToggle.setAttribute('aria-label', 'Open navigation');
+      document.body.classList.remove('nav-open');
+    };
+
+    const openSidebar = () => {
+      sidebar.classList.add('show');
+      sidebarOverlay.classList.add('show');
+      sidebarToggle.setAttribute('aria-expanded', 'true');
+      sidebarToggle.setAttribute('aria-label', 'Close navigation');
+      document.body.classList.add('nav-open');
+    };
+
     sidebarToggle.addEventListener('click', () => {
-      sidebar.classList.toggle('show');
+      if (sidebar.classList.contains('show')) {
+        closeSidebar();
+      } else {
+        openSidebar();
+      }
+    });
+
+    sidebarOverlay.addEventListener('click', closeSidebar);
+    sidebar.querySelectorAll('.nav-link[href]').forEach(link => {
+      link.addEventListener('click', closeSidebar);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && sidebar.classList.contains('show')) {
+        closeSidebar();
+        sidebarToggle.focus();
+      }
     });
   }
 

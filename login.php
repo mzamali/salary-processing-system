@@ -1,8 +1,5 @@
 <?php
-/**
- * Administrator Login & Initial Setup
- * Salary Processing System
- */
+
 require_once __DIR__ . '/includes/functions.php';
 
 
@@ -115,44 +112,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$databaseReady) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administrator Login | <?php echo APP_NAME; ?></title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    body {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .login-box {
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
-    }
-    .login-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-    .login-icon {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-      display: inline-block;
-    }
-  </style>
 </head>
-<body>
+<body class="auth-page">
 
-<div class="login-box">
-  <div class="login-header">
-    <span class="login-icon">💼</span>
-    <h2 style="font-size: 1.5rem; color: #0f172a; margin-bottom: 6px;">Salary Processing System</h2>
-    <p style="color: #64748b; font-size: 0.9rem;">
+<main class="auth-shell">
+  <section class="login-box">
+    <header class="login-header">
+      <svg class="login-brand-mark" aria-hidden="true"><use href="assets/img/icons.svg#brand"></use></svg>
+      <span class="login-eyebrow">PAYROLL MANAGEMENT</span>
+      <h1>Salary Processing System</h1>
+      <p>
       <?php echo $needsInitialSetup ? 'Initial Administrator Setup' : 'Authorized Personnel Sign In'; ?>
-    </p>
-  </div>
+      </p>
+    </header>
 
   <?php if (!empty($error)): ?>
     <div class="alert alert-danger"><?php echo sanitize($error); ?></div>
@@ -197,7 +169,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$databaseReady) {
         <input type="password" id="confirm_password" name="confirm_password" class="form-control" required>
       </div>
 
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+      <button type="submit" class="btn btn-primary btn-block">
         Initialize Admin Account
       </button>
     </form>
@@ -218,13 +190,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$databaseReady) {
         <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
       </div>
 
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px; margin-top: 10px;">
+      <button type="submit" class="btn btn-primary btn-block login-submit">
         Secure Log In
       </button>
     </form>
 
   <?php endif; ?>
-</div>
+</section>
+</main>
 
 </body>
 </html>

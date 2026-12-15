@@ -1,7 +1,5 @@
 <?php
-/**
- * Root Router / Landing Redirect
- */
+
 require_once __DIR__ . '/includes/functions.php';
 
 if (isLoggedIn()) {

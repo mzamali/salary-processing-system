@@ -85,7 +85,7 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
   <div style="display: flex; gap: 10px;">
     <a href="index.php" class="btn btn-outline">&larr; Back to Payrolls</a>
-    <button onclick="window.print()" class="btn btn-primary">🖨️ Print / Save Payslip</button>
+    <button onclick="window.print()" class="btn btn-primary"><svg class="icon icon-small" aria-hidden="true"><use href="../assets/img/icons.svg#printer"></use></svg>Print / Save Payslip</button>
   </div>
 </div>
 

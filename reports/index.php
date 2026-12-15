@@ -177,7 +177,8 @@ require_once __DIR__ . '/../includes/header.php';
     $exportQuery = http_build_query($exportParams);
     ?>
     <a href="index.php?<?php echo $exportQuery; ?>" class="btn btn-success">
-      📥 Export to CSV / Excel
+      <svg class="icon icon-small" aria-hidden="true"><use href="../assets/img/icons.svg#download"></use></svg>
+      Export to CSV / Excel
     </a>
   </div>
 </div>
@@ -236,7 +237,7 @@ require_once __DIR__ . '/../includes/header.php';
 <!-- Financial Aggregates Strip -->
 <div class="metrics-grid">
   <div class="metric-card">
-    <div class="metric-icon icon-blue">📋</div>
+    <div class="metric-icon icon-blue"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#dashboard"></use></svg></div>
     <div class="metric-info">
       <h4>Records Found</h4>
       <div class="value"><?php echo count($records); ?></div>
@@ -245,7 +246,7 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
 
   <div class="metric-card">
-    <div class="metric-icon icon-green">💰</div>
+    <div class="metric-icon icon-green"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#banknote"></use></svg></div>
     <div class="metric-info">
       <h4>Cumulative Gross Pay</h4>
       <div class="value" style="font-size: 1.35rem; color: #0284c7;"><?php echo formatCurrency($totalGross); ?></div>
@@ -254,7 +255,7 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
 
   <div class="metric-card">
-    <div class="metric-icon icon-yellow">📉</div>
+    <div class="metric-icon icon-yellow"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#chart"></use></svg></div>
     <div class="metric-info">
       <h4>Cumulative Deductions</h4>
       <div class="value" style="font-size: 1.35rem; color: #b45309;"><?php echo formatCurrency($totalDeductions); ?></div>
@@ -263,7 +264,7 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
 
   <div class="metric-card">
-    <div class="metric-icon icon-purple">💳</div>
+    <div class="metric-icon icon-purple"><svg class="icon" aria-hidden="true"><use href="../assets/img/icons.svg#wallet"></use></svg></div>
     <div class="metric-info">
       <h4>Cumulative Net Pay</h4>
       <div class="value" style="font-size: 1.35rem; color: #047857;"><?php echo formatCurrency($totalNet); ?></div>

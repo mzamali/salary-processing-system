@@ -83,7 +83,7 @@ require_once __DIR__ . '/includes/header.php';
 <!-- Metrics Cards Grid -->
 <div class="metrics-grid">
   <div class="metric-card">
-    <div class="metric-icon icon-blue">👥</div>
+    <div class="metric-icon icon-blue"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#users"></use></svg></div>
     <div class="metric-info">
       <h4>Total Staff</h4>
       <div class="value"><?php echo $totalEmployees; ?></div>
@@ -92,7 +92,7 @@ require_once __DIR__ . '/includes/header.php';
   </div>
 
   <div class="metric-card">
-    <div class="metric-icon icon-green">💵</div>
+    <div class="metric-icon icon-green"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#banknote"></use></svg></div>
     <div class="metric-info">
       <h4>Gross Payroll (<?php echo sanitize($selectedPeriod); ?>)</h4>
       <div class="value" style="font-size: 1.35rem;"><?php echo formatCurrency($periodMetrics['total_gross']); ?></div>
@@ -101,7 +101,7 @@ require_once __DIR__ . '/includes/header.php';
   </div>
 
   <div class="metric-card">
-    <div class="metric-icon icon-yellow">📉</div>
+    <div class="metric-icon icon-yellow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chart"></use></svg></div>
     <div class="metric-info">
       <h4>Total Deductions</h4>
       <div class="value" style="font-size: 1.35rem; color: #b45309;"><?php echo formatCurrency($periodMetrics['total_deductions']); ?></div>
@@ -110,7 +110,7 @@ require_once __DIR__ . '/includes/header.php';
   </div>
 
   <div class="metric-card">
-    <div class="metric-icon icon-purple">💳</div>
+    <div class="metric-icon icon-purple"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#wallet"></use></svg></div>
     <div class="metric-info">
       <h4>Net Disbursement</h4>
       <div class="value" style="font-size: 1.35rem; color: #6d28d9;"><?php echo formatCurrency($periodMetrics['total_net']); ?></div>
@@ -123,10 +123,10 @@ require_once __DIR__ . '/includes/header.php';
 <div class="card" style="margin-bottom: 24px;">
   <div class="card-body" style="padding: 18px 24px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
     <span style="font-weight: 600; color: #334155;">Quick Actions:</span>
-    <a href="employees/add.php" class="btn btn-outline btn-sm">+ Add New Employee</a>
-    <a href="payroll/create.php" class="btn btn-primary btn-sm">⚡ Process New Salary</a>
-    <a href="departments/index.php" class="btn btn-outline btn-sm">🏢 Manage Departments</a>
-    <a href="reports/index.php" class="btn btn-outline btn-sm">📊 Generate Payroll Report</a>
+    <a href="employees/add.php" class="btn btn-outline btn-sm"><svg class="icon icon-small" aria-hidden="true"><use href="assets/img/icons.svg#user-plus"></use></svg>Add Employee</a>
+    <a href="payroll/create.php" class="btn btn-primary btn-sm"><svg class="icon icon-small" aria-hidden="true"><use href="assets/img/icons.svg#wallet"></use></svg>Process Payroll</a>
+    <a href="departments/index.php" class="btn btn-outline btn-sm"><svg class="icon icon-small" aria-hidden="true"><use href="assets/img/icons.svg#building"></use></svg>Departments</a>
+    <a href="reports/index.php" class="btn btn-outline btn-sm"><svg class="icon icon-small" aria-hidden="true"><use href="assets/img/icons.svg#chart"></use></svg>Payroll Report</a>
   </div>
 </div>
 
